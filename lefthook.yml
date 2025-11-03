@@ -1,0 +1,64 @@
+# Lefthook configuration for NexMemory
+# Runs linting and formatting checks before commits
+
+pre-commit:
+  parallel: true
+  commands:
+    frontend-format:
+      run: cd frontend && bun run format
+      stage_fixed: true
+      glob: "frontend/**/*.{js,ts,svelte,json,css}"
+      fail_text: "Frontend formatting failed. Run 'cd frontend && bun run format' to fix."
+      skip: merge
+
+    frontend-lint:
+      run: cd frontend && bun run lint
+      stage_fixed: true
+      glob: "frontend/**/*.{js,ts,svelte,json,css}"
+      fail_text: "Frontend linting failed. Run 'cd frontend && bun run lint' to fix."
+      skip: merge
+
+    backend-format:
+      run: gofmt -w -l .
+      stage_fixed: true
+      glob: "**/*.go"
+      fail_text: "Backend formatting failed. Run 'make format' or 'gofmt -w .' to fix."
+      skip: merge
+
+    backend-lint:
+      run: |
+        if command -v golangci-lint >/dev/null 2>&1; then
+          golangci-lint run --timeout=30s ./...
+        else
+          go vet ./...
+        fi
+      glob: "**/*.go"
+      fail_text: "Backend linting failed. Run 'make lint' to fix."
+      skip: merge
+
+    backend-tidy:
+      run: go mod tidy
+      stage_fixed: true
+      glob: "go.mod"
+      fail_text: "Go mod tidy failed. Run 'make tidy' to fix."
+      skip: merge
+
+pre-push:
+  parallel: true
+  commands:
+    frontend-check:
+      run: cd frontend && bun run lint:check && bun run format:check
+      glob: "frontend/**/*.{js,ts,svelte,json,css}"
+      fail_text: "Frontend checks failed. Run 'cd frontend && bun run check-all' to fix."
+      skip: merge
+
+    backend-vet:
+      run: |
+        if command -v golangci-lint >/dev/null 2>&1; then
+          golangci-lint run --timeout=60s ./...
+        else
+          go vet ./...
+        fi
+      glob: "**/*.go"
+      fail_text: "Backend checks failed. Run 'make lint' to fix."
+      skip: merge
