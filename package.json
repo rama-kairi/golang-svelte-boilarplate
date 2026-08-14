@@ -1,5 +1,5 @@
 {
-  "name": "nexmemory",
+  "name": "go-svelte-embedded",
   "version": "1.0.0",
   "private": true,
   "type": "module",

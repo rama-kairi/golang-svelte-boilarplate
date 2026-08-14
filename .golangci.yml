@@ -69,7 +69,7 @@ linters-settings:
       - whyNoLint
       - wrapperFunc
   goimports:
-    local-prefixes: nexmemory
+    local-prefixes: github.com/rama-kairi/go-svelte-embedded
   gomnd:
     settings:
       mnd:

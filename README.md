@@ -1,4 +1,4 @@
-# NexMemory
+# Go + SvelteKit Embedded Starter
 
 A compact example of a Go API and SvelteKit frontend shipped as a single binary.
 
@@ -37,7 +37,7 @@ Open [http://localhost:3000](http://localhost:3000). Set `PORT` to use a differe
 
 ```bash
 make build
-./nexmemory
+./go-svelte-embedded
 ```
 
 The build target generates `frontend/build/` before compiling the Go binary.

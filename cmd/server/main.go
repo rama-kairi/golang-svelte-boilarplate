@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"os"
 
-	"nexmemory/frontend"
-	"nexmemory/internal/api"
+	"github.com/rama-kairi/go-svelte-embedded/frontend"
+	"github.com/rama-kairi/go-svelte-embedded/internal/api"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"

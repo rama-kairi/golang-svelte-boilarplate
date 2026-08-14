@@ -1,4 +1,4 @@
-BINARY_NAME := nexmemory
+BINARY_NAME := go-svelte-embedded
 FRONTEND_DIR := frontend
 
 .PHONY: frontend-install frontend-check frontend-build build run test vet format format-check verify clean

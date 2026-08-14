@@ -1,5 +1,5 @@
 # Binaries
-nexmemory
+go-svelte-embedded
 *.exe
 *.exe~
 *.dll

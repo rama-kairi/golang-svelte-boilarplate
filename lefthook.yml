@@ -1,4 +1,4 @@
-# Lefthook configuration for NexMemory
+# Lefthook configuration for the Go + SvelteKit embedded starter
 # Runs linting and formatting checks before commits
 
 pre-commit:

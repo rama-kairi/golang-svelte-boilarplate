@@ -1,4 +1,4 @@
-module nexmemory
+module github.com/rama-kairi/go-svelte-embedded
 
 go 1.25.0
 

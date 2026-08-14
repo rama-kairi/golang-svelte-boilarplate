@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "nexmemory-frontend",
+      "name": "go-svelte-embedded-frontend",
       "dependencies": {
         "mode-watcher": "^1.1.0",
       },
