@@ -58,10 +58,9 @@
 		}
 	}
 
-	async function toggleTodo(todo: Todo) {
+	async function toggleTodo(todo: Todo, completed: boolean) {
 		const previousCompleted = todo.completed;
-		// Optimistically update the UI
-		todo.completed = !todo.completed;
+		todo.completed = completed;
 
 		try {
 			error = '';
@@ -161,8 +160,8 @@
 								: ''}"
 						>
 							<Checkbox
-								bind:checked={todo.completed}
-								onchange={() => toggleTodo(todo)}
+								checked={todo.completed}
+								onCheckedChange={(checked) => toggleTodo(todo, checked)}
 								disabled={loading}
 							/>
 							<Label
@@ -170,8 +169,7 @@
 									? 'text-muted-foreground line-through'
 									: ''}"
 								onclick={() => {
-									todo.completed = !todo.completed;
-									toggleTodo(todo);
+									toggleTodo(todo, !todo.completed);
 								}}
 							>
 								{todo.text}

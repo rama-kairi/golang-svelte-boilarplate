@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"os"
 
-	"nexmemory/internal/api"
 	"nexmemory/frontend"
+	"nexmemory/internal/api"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"

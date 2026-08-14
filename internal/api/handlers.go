@@ -16,8 +16,8 @@ type Todo struct {
 }
 
 type Handler struct {
-	todos []Todo
-	mu    sync.RWMutex
+	todos  []Todo
+	mu     sync.RWMutex
 	nextID int
 }
 

@@ -1,39 +1,37 @@
-# Go linting and formatting scripts
+BINARY_NAME := nexmemory
+FRONTEND_DIR := frontend
 
-.PHONY: lint format tidy vet test check
+.PHONY: frontend-install frontend-check frontend-build build run test vet format format-check verify clean
 
-# Run golangci-lint if available, otherwise use go vet
-lint:
-	@echo "Running linter..."
-	@if command -v golangci-lint >/dev/null 2>&1; then \
-		golangci-lint run --timeout=30s ./...; \
-	else \
-		echo "golangci-lint not found, using go vet instead"; \
-		go vet ./...; \
-	fi
+frontend-install:
+	bun install --cwd $(FRONTEND_DIR) --frozen-lockfile
 
-# Format Go code
+frontend-check:
+	bun run --cwd $(FRONTEND_DIR) check
+
+frontend-build:
+	bun run --cwd $(FRONTEND_DIR) build
+
+build: frontend-build
+	go build -o $(BINARY_NAME) ./cmd/server
+
+run: frontend-build
+	go run ./cmd/server
+
+test: frontend-build
+	go test ./...
+
+vet: frontend-build
+	go vet ./...
+
 format:
-	@echo "Formatting Go code..."
-	@gofmt -w -l . || true
-	@echo "Formatting complete"
+	gofmt -w .
 
-# Run go mod tidy
-tidy:
-	@echo "Running go mod tidy..."
-	@go mod tidy
-	@echo "Go mod tidy complete"
+format-check:
+	@test -z "$$(gofmt -l .)" || (gofmt -l . && exit 1)
 
-# Run go vet
-vet:
-	@echo "Running go vet..."
-	@go vet ./...
+verify: frontend-check frontend-build format-check vet test
+	go build ./cmd/server
 
-# Run tests
-test:
-	@echo "Running tests..."
-	@go test ./...
-
-# Run all checks
-check: format tidy vet lint test
-	@echo "All checks complete"
+clean:
+	rm -rf $(FRONTEND_DIR)/build $(FRONTEND_DIR)/.svelte-kit $(BINARY_NAME)
